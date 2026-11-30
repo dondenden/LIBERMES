@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIBERMES 配置画面</title>
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --panel: #fff;
+      --ink: #3a332b;
+      --muted: #8a7f72;
+      --accent: #d9774b;
+      --line: #e4dccf;
+      --error: #c0392b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      display: flex;
+      gap: 24px;
+      padding: 24px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .map-wrap {
+      flex: 1 1 420px;
+      max-width: 600px;
+    }
+
+    .panel {
+      flex: 1 1 320px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #hover {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      min-height: 1.3em;
+    }
+
+    h2 {
+      font-size: 14px;
+      margin: 18px 0 8px;
+    }
+
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    input[type=number] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type=color] {
+      width: 100%;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 12px;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.enter {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 16px;
+    }
+
+    button.del {
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    #error {
+      color: var(--error);
+      font-size: 13px;
+      min-height: 1.3em;
+      margin-top: 6px;
+    }
+
+    .list {
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: normal;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border: 1px solid rgba(0, 0, 0, .15);
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>LIBERMES プロトタイプ ― 配置画面(システム1)</h1>
+    <p>マップをクリックすると X・Z が入ります。座標はボックス底面の中心です(単位:m、部屋の中央が原点)。</p>
+  </header>
+
+  <main>
+    <section class="map-wrap">
+      <canvas id="map"></canvas>
+      <div id="hover"></div>
+    </section>
+
+    <section class="panel">
+      <h2>ボックスを追加</h2>
+      <div class="grid">
+        <label>X(左右)<input id="x" type="number" step="0.5" value="0"></label>
+        <label>Y(床からの高さ)<input id="y" type="number" step="0.5" min="0" value="0"></label>
+        <label>Z(前後)<input id="z" type="number" step="0.5" value="0"></label>
+        <label>幅 W<input id="w" type="number" step="0.1" min="0.1" value="1"></label>
+        <label>高さ H<input id="h" type="number" step="0.1" min="0.1" value="1"></label>
+        <label>奥行 D<input id="d" type="number" step="0.1" min="0.1" value="1"></label>
+        <label>色<input id="color" type="color" value="#d9774b"></label>
+      </div>
+      <div class="row">
+        <button class="primary" id="add">追加</button>
+        <button id="clear">すべて削除</button>
+      </div>
+      <div id="error"></div>
+
+      <h2>配置済みのボックス(<span id="count">0</span>)</h2>
+      <div class="list">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>X</th>
+              <th>Y</th>
+              <th>Z</th>
+              <th>W×H×D</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty" class="empty">まだボックスがありません</div>
+      </div>
+
+      <button class="primary enter" id="enter">この配置で部屋に入る →</button>
+    </section>
+  </main>
+
+  <script type="module">
+    import { loadLayout, saveLayout, newId } from './layout.js';
+
+    const layout = loadLayout();
+    const W = layout.room.width;
+    const D = layout.room.depth;
+
+    const $ = (id) => document.getElementById(id);
+    const canvas = $('map');
+    const ctx = canvas.getContext('2d');
+    let size = 0;        // キャンバスの表示幅(px)
+    let hoverPt = null;  // マウス位置(m)
+
+    const fmt = (n) => String(Number(n.toFixed(2)));
+    const snap = (v) => Math.round(v * 2) / 2; // 0.5m 単位に丸める
+    const scale = () => size / W;
+    const toPx = (x, z) => [(x + W / 2) * scale(), (z + D / 2) * scale()];
+    const fromPx = (px, py) => [px / scale() - W / 2, py / scale() - D / 2];
+
+    // ---------- マップ描画 ----------
+    function resize() {
+      size = canvas.clientWidth;
+      const dpr = window.devicePixelRatio || 1;
+      const height = size * (D / W);
+      canvas.style.height = height + 'px';
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      const s = scale();
+      const h = D * s;
+      ctx.clearRect(0, 0, size, h);
+      ctx.fillStyle = '#fbf8f3';
+      ctx.fillRect(0, 0, size, h);
+
+      // 1m グリッド(原点の線は濃く)
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= W; i++) {
+        ctx.strokeStyle = i - W / 2 === 0 ? '#b9ab97' : '#ece4d8';
+        ctx.beginPath(); ctx.moveTo(i * s + 0.5, 0); ctx.lineTo(i * s + 0.5, h); ctx.stroke();
+      }
+      for (let j = 0; j <= D; j++) {
+        ctx.strokeStyle = j - D / 2 === 0 ? '#b9ab97' : '#ece4d8';
+        ctx.beginPath(); ctx.moveTo(0, j * s + 0.5); ctx.lineTo(size, j * s + 0.5); ctx.stroke();
+      }
+
+      // 目盛りの数字(5m ごと)
+      ctx.fillStyle = '#a3978a';
+      ctx.font = '11px system-ui, sans-serif';
+      for (let x = -W / 2; x <= W / 2; x += 5) {
+        const [px] = toPx(x, 0);
+        ctx.fillText('x' + x, Math.min(px + 3, size - 24), 12);
+      }
+      for (let z = -D / 2 + 5; z <= D / 2; z += 5) {
+        const [, py] = toPx(0, z);
+        ctx.fillText('z' + z, 3, Math.min(py - 3, h - 3));
+      }
+
+      // スタート地点の目安(手前の壁際・中央。奥 = -Z 方向を向く)
+      const [sx, sy] = toPx(0, D / 2 - 1);
+      ctx.fillStyle = '#7a9cc6';
+      ctx.beginPath(); ctx.moveTo(sx, sy - 9); ctx.lineTo(sx - 7, sy + 5); ctx.lineTo(sx + 7, sy + 5); ctx.closePath(); ctx.fill();
+      ctx.fillText('スタート', sx + 10, sy + 4);
+
+      // 配置済みボックス
+      layout.items.forEach((item, i) => {
+        const [px, py] = toPx(item.x - item.w / 2, item.z - item.d / 2);
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = item.color;
+        ctx.fillRect(px, py, item.w * s, item.d * s);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = 'rgba(0,0,0,.35)';
+        ctx.strokeRect(px + 0.5, py + 0.5, item.w * s - 1, item.d * s - 1);
+        const [cx, cy] = toPx(item.x, item.z);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(i + 1), cx, cy);
+        ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+        ctx.font = '11px system-ui, sans-serif';
+      });
+
+      // 入力中のボックスのプレビュー(点線)
+      const p = readForm();
+      if (p) {
+        const [px, py] = toPx(p.x - p.w / 2, p.z - p.d / 2);
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px, py, p.w * s, p.d * s);
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1;
+      }
+
+      // マウス位置
+      if (hoverPt) {
+        const [hx, hy] = toPx(hoverPt[0], hoverPt[1]);
+        ctx.fillStyle = '#3a332b';
+        ctx.beginPath(); ctx.arc(hx, hy, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // ---------- フォーム ----------
+    function readForm() {
+      const v = (k) => parseFloat($(k).value);
+      const item = { x: v('x'), y: v('y'), z: v('z'), w: v('w'), h: v('h'), d: v('d'), color: $('color').value };
+      if (['x', 'y', 'z', 'w', 'h', 'd'].some((k) => Number.isNaN(item[k]))) return null;
+      return item;
+    }
+
+    function validate(item) {
+      if (!item) return '数値を入力してください';
+      if (item.w <= 0 || item.h <= 0 || item.d <= 0) return 'サイズは 0 より大きくしてください';
+      if (item.y < 0) return 'Y は 0 以上にしてください';
+      if (Math.abs(item.x) + item.w / 2 > W / 2 + 1e-9 || Math.abs(item.z) + item.d / 2 > D / 2 + 1e-9) {
+        return `ボックスが部屋(${W}m × ${D}m)からはみ出しています`;
+      }
+      return '';
+    }
+
+    function showError(msg) { $('error').textContent = msg; }
+
+    function persist() {
+      if (!saveLayout(layout)) showError('保存に失敗しました(ブラウザの保存領域を確認してください)');
+    }
+
+    function renderList() {
+      const tbody = $('tbody');
+      tbody.innerHTML = '';
+      layout.items.forEach((item, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          `<td><span class="swatch" style="background:${item.color}"></span>${i + 1}</td>` +
+          `<td>${fmt(item.x)}</td><td>${fmt(item.y)}</td><td>${fmt(item.z)}</td>` +
+          `<td>${fmt(item.w)}×${fmt(item.h)}×${fmt(item.d)}</td>` +
+          `<td><button class="del" data-id="${item.id}">削除</button></td>`;
+        tbody.appendChild(tr);
+      });
+      $('count').textContent = layout.items.length;
+      $('empty').hidden = layout.items.length > 0;
+    }
+
+    function addBox() {
+      const item = readForm();
+      const err = validate(item);
+      if (err) { showError(err); return; }
+      showError('');
+      layout.items.push({ id: newId(), ...item });
+      persist();
+      renderList();
+      draw();
+    }
+
+    // ---------- イベント ----------
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      const [x, z] = fromPx(e.clientX - r.left, e.clientY - r.top);
+      hoverPt = [snap(x), snap(z)];
+      $('hover').textContent = `X: ${fmt(hoverPt[0])}  Z: ${fmt(hoverPt[1])}`;
+      draw();
+    });
+    canvas.addEventListener('pointerleave', () => { hoverPt = null; $('hover').textContent = ''; draw(); });
+    canvas.addEventListener('click', (e) => {
+      const r = canvas.getBoundingClientRect();
+      const [x, z] = fromPx(e.clientX - r.left, e.clientY - r.top);
+      $('x').value = snap(x);
+      $('z').value = snap(z);
+      showError('');
+      draw();
+    });
+
+    document.querySelectorAll('.panel input').forEach((el) => {
+      el.addEventListener('input', draw);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') addBox(); });
+    });
+
+    $('add').addEventListener('click', addBox);
+
+    $('clear').addEventListener('click', () => {
+      if (!layout.items.length) return;
+      if (!confirm('すべてのボックスを削除しますか?')) return;
+      layout.items = [];
+      persist(); renderList(); draw();
+    });
+
+    $('tbody').addEventListener('click', (e) => {
+      const id = e.target.dataset?.id;
+      if (!id) return;
+      layout.items = layout.items.filter((it) => it.id !== id);
+      persist(); renderList(); draw();
+    });
+
+    $('enter').addEventListener('click', () => {
+      persist();
+      location.href = 'world.html';
+    });
+
+    window.addEventListener('resize', resize);
+    renderList();
+    resize();
+  </script>
+</body>
+
+</html>
