@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three.js の部屋</title>
+<style>html, body { margin: 0; height: 100%; } #app { width: 100%; height: 100%; }</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+// ===== STEP 1：シーン・カメラ・レンダラーを用意する =====
+// 描画先の要素（HTML に <div id="app"></div> を用意しておく）
+const container = document.getElementById('app');
+
+// ① シーン：物を置く「空間」
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#f0ede6');
+
+// ② カメラ：視野角(度), 縦横比, 映る一番手前, 映る一番奥
+const camera = new THREE.PerspectiveCamera(
+  45, container.clientWidth / container.clientHeight, 0.1, 100
+);
+camera.position.set(7, 6, 9);   // x:右, y:上, z:手前
+camera.lookAt(0, 1, 0);         // 部屋の中心あたりを見る
+
+// ③ レンダラー：シーンをカメラで撮って画面に描く係
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(container.clientWidth, container.clientHeight);
+container.appendChild(renderer.domElement);
+
+// 練習用の立方体：形(Geometry) + 見た目(Material) = Mesh
+const cube = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshStandardMaterial({ color: '#2f6b57' })
+);
+cube.position.y = 0.5;
+scene.add(cube);
+
+// 毎フレーム実行したい処理を入れておくリスト
+const updates = [];
+updates.push(() => { cube.rotation.y += 0.01; });
+
+// 1秒に約60回：処理を実行して描き直す
+renderer.setAnimationLoop(() => {
+  updates.forEach(fn => fn());
+  renderer.render(scene, camera);
+});
+
+// 画面サイズが変わったら合わせる
+window.addEventListener('resize', () => {
+  camera.aspect = container.clientWidth / container.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
+});
+</script>
+</body>
+</html>
