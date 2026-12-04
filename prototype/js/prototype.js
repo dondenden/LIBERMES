@@ -1,5 +1,6 @@
 import * as THREE from "theree";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { code } from "three/src/nodes/code/CodeNode.js";
 import { color } from "three/src/nodes/tsl/TSLCore.js";
 const container = document.getElementById('app');
 
@@ -27,7 +28,7 @@ cube.position.y = 0.5;
 scene.add(cube);
 
 const updates = [];
-updates.push(() => { CubeDepthTexture.rotaion.y += 0.01; } ):
+updates.push(() => { code.rotaion.y += 0.01; });
 
 renderer.setAnimationLoop(() => {
   updates.forEach(fun => fun());
