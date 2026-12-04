@@ -1,4 +1,4 @@
-import * as THREE from "theree";
+import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { code } from "three/src/nodes/code/CodeNode.js";
 import { color } from "three/src/nodes/tsl/TSLCore.js";
