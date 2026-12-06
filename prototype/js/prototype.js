@@ -27,7 +27,7 @@ cube.position.y = 0.5;
 scene.add(cube);
 
 const updates = [];
-updates.push(() => { cube.rotaion.y += 0.01; });
+updates.push(() => { cube.rotation.y += 0.01; });
 
 renderer.setAnimationLoop(() => {
   updates.forEach(fun => fun());
