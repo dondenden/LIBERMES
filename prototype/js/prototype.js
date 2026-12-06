@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { code } from "three/src/nodes/code/CodeNode.js";
-import { color } from "three/src/nodes/tsl/TSLCore.js";
+
 const container = document.getElementById('app');
 
 const scene = new THREE.Scene();
@@ -13,10 +12,10 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.set(7, 6, 9);
 camera.lookAt(0, 1, 0);
 
-const renderer = new THREE.WebGLRenderer({ antialas: true});
+const renderer = new THREE.WebGLRenderer({ antialias: true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(container.clientWidth, container.clientHeight);
-container.appendChild(renderer.domElemnt);
+container.appendChild(renderer.domElement);
 
 const cube = new THREE.Mesh(
   new THREE.BoxGeometry(1, 1, 1),
@@ -28,14 +27,14 @@ cube.position.y = 0.5;
 scene.add(cube);
 
 const updates = [];
-updates.push(() => { code.rotaion.y += 0.01; });
+updates.push(() => { cube.rotaion.y += 0.01; });
 
 renderer.setAnimationLoop(() => {
   updates.forEach(fun => fun());
   renderer.render(scene, camera);
 });
 
-window.addEventListener('ressize', () => {
+window.addEventListener('resize', () => {
   camera.aspect = container.clientWidth / container.clientHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(container.clientWidth, container.clientHeight);
