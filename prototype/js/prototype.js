@@ -39,3 +39,10 @@ window.addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(container.clientWidth, container.clientHeight);
 });
+
+const hemi = new THREE.HemisphereLight('#ffffff', '#b79c7e', 0.6);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight('#fff3e0', 1.2);
+sun.position.set(4,8,3);
+scene.add(sun);
