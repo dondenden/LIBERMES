@@ -46,3 +46,9 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff3e0', 1.2);
 sun.position.set(4,8,3);
 scene.add(sun);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement)
+controls.target.set(0,1,0);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI
+updates.push(() => controls.update());
