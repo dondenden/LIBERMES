@@ -4,7 +4,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const container = document.getElementById('app');
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#fffacd');
+scene.background = new THREE.Color('#000000');
 
 const camera = new THREE.PerspectiveCamera(
   45, container.clientWidth / container.clientHeight, 0.1, 100
