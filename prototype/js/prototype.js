@@ -28,6 +28,10 @@ scene.add(cube);
 
 const updates = [];
 updates.push(() => { cube.rotation.y += 0.01; });
+updates.push(() => {
+  hemiHelper.update();
+  sunHelper.update();
+});
 
 renderer.setAnimationLoop(() => {
   updates.forEach(fun => fun());
@@ -48,8 +52,12 @@ sun.position.set(4,8,3);
 scene.add(sun);
 
 //将来削除予定
-const lighthelper = new THREE.SpotLightHelper(hemi,sun);
-scene.add(lighthelper);
+const hemiHelper = new THREE.HemisphereLightHelper(hemi, 1);
+scene.add(hemiHelper);
+
+// DirectionalLightのヘルパー
+const sunHelper = new THREE.DirectionalLightHelper(sun, 1);
+scene.add(sunHelper);
 
 const controls = new OrbitControls(camera, renderer.domElement)
 controls.target.set(0,1,0);
