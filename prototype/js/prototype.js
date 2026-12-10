@@ -47,8 +47,31 @@ const sun = new THREE.DirectionalLight('#fff3e0', 1.2);
 sun.position.set(4,8,3);
 scene.add(sun);
 
+//将来削除予定
+const lighthelper = new THREE.SpotLightHelper(hemi,sun);
+scene.add(lighthelper);
+
 const controls = new OrbitControls(camera, renderer.domElement)
 controls.target.set(0,1,0);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI
 updates.push(() => controls.update());
+
+scene.remove(cube);
+const W = 8, H = 3, D = 6;
+const T = 0.2;
+
+function box(w, h, d, color, x, y, z){
+  const Mesh = new THREE.Mesh(
+    new THREE.BoxGeometry( w , h , d ),
+    new THREE.MeshStandardMaterial({color})
+  );
+  Mesh.position.set(x,y,z);
+  scene.add(Mesh);
+}
+
+const wallcolor = '#dfe2d8'
+const floor = box(W, 0.1, D, '#b98a5e', 0, -0.05, 0);
+box(T, H, D, wallcolor, -W/2 - T/2, H/2, 0);
+const backwall = box(W + T, H, T, wallcolor, -T/2, H/2, 0);
+console.log('load complate!');
