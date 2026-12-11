@@ -79,7 +79,6 @@ function box(w, h, d, color, x, y, z){
 }
 
 const wallcolor = '#dfe2d8'
-const floor = box(W, 0.1, D, '#b98a5e', 0, -0.05, 0);
-const sidewall = box(T, H, D, wallcolor, -W/2 - T/2, H/2, 0);
-const backwall = box(W + T*2, H, T, wallcolor, -T/2, H/2, 0);
-console.log('load complate!');
+const floor = box(W, 0.1, D, '#b98a5e', 0, -0.05, 0);   // 上面が y=0 になる
+box(T, H, D, wallColor, -W/2 - T/2, H/2, 0);            // 左の壁
+const backWall = box(W + T, H, T, wallColor, -T/2, H/2, -D/2 - T/2);  // 奥の壁
