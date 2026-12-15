@@ -80,6 +80,7 @@ function box(w, h, d, color, x, y, z){
 
 const wallcolor = '#dfe2d8'
 const floor = box(W, 0.1, D, '#b98a5e', 0, -0.05, 0);   // 上面が y=0 になる
-const L_sidewall = box(T, H+0.2, D, wallcolor, -W/2 - T/2, H/2, 0);            // 左の壁
+const L_sideWall = box(T, H+0.2, D, wallcolor, -W/2 - T/2, H/2, 0);            // 左の壁
+const R_sideWall = box(T, H+0.2, D, wallcolor, W/2 + T/2, H/2, 0);
+const frontWall = box(W + (T*2), H+0.2, T, wallcolor, 0, H/2, D/2 + T/2);
 const backWall = box(W + (T*2), H+0.2, T, wallcolor, 0, H/2, -D/2 - T/2);  // 奥の壁
-const R_sidewall = box(T, H+0.2, D, wallcolor, W/2 + T/2, H/2, 0);
