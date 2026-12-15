@@ -9,7 +9,7 @@ scene.background = new THREE.Color('#000000');
 const camera = new THREE.PerspectiveCamera(
   45, container.clientWidth / container.clientHeight, 0.1, 100
 );
-camera.position.set(2,2,2);
+camera.position.set(1,2,1);
 camera.lookAt(0, 1, 0);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true});
