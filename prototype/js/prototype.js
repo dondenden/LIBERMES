@@ -9,8 +9,8 @@ scene.background = new THREE.Color('#000000');
 const camera = new THREE.PerspectiveCamera(
   45, container.clientWidth / container.clientHeight, 0.1, 100
 );
-camera.position.set(0,1.5,0);
-camera.lookAt(2,2,2);
+camera.position.set(0,1.7,5);
+camera.lookAt(0,1.5,0);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -66,7 +66,7 @@ controls.maxPolarAngle = Math.PI
 updates.push(() => controls.update());
 
 scene.remove(cube);
-const W = 16, H = 6, D = 12;
+const W = 8, H = 3, D = 8;
 const T = 0.2;
 
 function box(w, h, d, color, x, y, z){
