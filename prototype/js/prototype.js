@@ -66,7 +66,7 @@ controls.maxPolarAngle = Math.PI
 updates.push(() => controls.update());
 
 scene.remove(cube);
-const W = 8, H = 3, D = 6;
+const W = 16, H = 6, D = 12;
 const T = 0.2;
 
 function box(w, h, d, color, x, y, z){
