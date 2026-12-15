@@ -10,7 +10,7 @@ const camera = new THREE.PerspectiveCamera(
   45, container.clientWidth / container.clientHeight, 0.1, 100
 );
 camera.position.set(0,1.5,0);
-camera.lookAt(1,1.5,1);
+camera.lookAt(2,2,2);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
