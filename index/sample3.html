@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>sample3</title>
-</head>
-<body>
-  <button id="enterButton">決定</button>
-  <script>
-    let value = 0;
+  <head>
+    <meta charset="UTF-8">
+    <title>sample3</title>
+  </head>
+  <body>
+    <input type="text" id="variable">
+    <button type="button" id="btn">入力</button>
 
-    const button = document.getElementById("enterButton");
-
-    button.addEventListener("click", () => {
-      value = 10;
-      console.log(value);
-    });
-
-    console.log(value);
-  </script>
-</body>
+    <script>
+      const input = document.getElementById("variable");
+      const btn = document.getElementById("btn");
+      
+      btn.addEventListener("click", () => {
+        const V = input.value;
+        console.log(V);
+      })
+    </script>
+  </body>
 </html>
