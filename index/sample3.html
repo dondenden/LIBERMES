@@ -4,21 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <title>マス目の作成</title>
+
   <style>
     #grid {
       display: grid;
-
-      /* 横方向に10マス */
       grid-template-columns: repeat(10, 50px);
-
-      /* マス目の間隔 */
       gap: 2px;
     }
 
     .cell {
       width: 50px;
       height: 50px;
-
       background-color: white;
       border: 1px solid black;
     }
@@ -26,34 +22,84 @@
     .cell:hover {
       background-color: lightblue;
     }
+
+    /* 決定後のマス目 */
+    .fixed {
+      background-color: skyblue;
+      pointer-events: none;
+    }
   </style>
 </head>
 
 <body>
+
   <div id="grid"></div>
+
+  <button type="button" id="btn">決定</button>
+
   <script>
+
     const grid = document.getElementById("grid");
+    const btn = document.getElementById("btn");
+
+    // 決定されたかどうか
+    let isFixed = false;
 
     // マス目を100個作る
     for (let i = 0; i < 100; i++) {
 
-      // マス目の要素を作成
       const cell = document.createElement("div");
 
-      // CSSクラスを設定
       cell.className = "cell";
 
-      // クリックしたときの処理
+      // クリック処理
       cell.addEventListener("click", function () {
-        
-        cell.style.backgroundColor = "skyblue";
+
+        // 決定後は何もしない
+        if (isFixed) return;
+
+        // 水色なら白、白なら水色
+        if (cell.style.backgroundColor === "skyblue") {
+
+          cell.style.backgroundColor = "white";
+
+        } else {
+
+          cell.style.backgroundColor = "skyblue";
+
+        }
 
       });
 
-      // HTMLに追加
       grid.appendChild(cell);
     }
-  </script>
-</body>
 
+    // 決定ボタンの処理
+    btn.addEventListener("click", function () {
+
+      // 決定状態にする
+      isFixed = true;
+
+      // すべてのマス目を取得
+      const cells = document.querySelectorAll(".cell");
+
+      // 選択されたマス目を固定
+      cells.forEach(function (cell) {
+
+        if (cell.style.backgroundColor === "skyblue") {
+
+          cell.classList.add("fixed");
+
+        }
+
+      });
+
+      // ボタンを無効化
+      btn.disabled = true;
+
+    });
+
+  </script>
+
+</body>
 </html>
