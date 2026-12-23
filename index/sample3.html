@@ -1,21 +1,59 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8">
-    <title>sample3</title>
-  </head>
-  <body>
-    <input type="text" id="variable">
-    <button type="button" id="btn">入力</button>
 
-    <script>
-      const input = document.getElementById("variable");
-      const btn = document.getElementById("btn");
-      
-      btn.addEventListener("click", () => {
-        const V = input.value;
-        console.log(V);
-      })
-    </script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <title>マス目の作成</title>
+  <style>
+    #grid {
+      display: grid;
+
+      /* 横方向に10マス */
+      grid-template-columns: repeat(10, 50px);
+
+      /* マス目の間隔 */
+      gap: 2px;
+    }
+
+    .cell {
+      width: 50px;
+      height: 50px;
+
+      background-color: white;
+      border: 1px solid black;
+    }
+
+    .cell:hover {
+      background-color: lightblue;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="grid"></div>
+  <script>
+    const grid = document.getElementById("grid");
+
+    // マス目を100個作る
+    for (let i = 0; i < 100; i++) {
+
+      // マス目の要素を作成
+      const cell = document.createElement("div");
+
+      // CSSクラスを設定
+      cell.className = "cell";
+
+      // クリックしたときの処理
+      cell.addEventListener("click", function () {
+        
+        cell.style.backgroundColor = "skyblue";
+
+      });
+
+      // HTMLに追加
+      grid.appendChild(cell);
+    }
+  </script>
+</body>
+
 </html>
