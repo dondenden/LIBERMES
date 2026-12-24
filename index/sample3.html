@@ -41,6 +41,8 @@
 
     const grid = document.getElementById("grid");
     const btn = document.getElementById("btn");
+    let CoordinatesX = [];
+    let CoordinatesY = [];
 
     // 決定されたかどうか
     let isFixed = false;
@@ -58,15 +60,24 @@
         // 決定後は何もしない
         if (isFixed) return;
 
+        function count(i){
+          let row = Math.floor(i/10);
+          let col = i%10;
+
+          CoordinatesX.push(row);
+          CoordinatesY.push(col);
+        }
+
         // 水色なら白、白なら水色
         if (cell.style.backgroundColor === "skyblue") {
-
+        
           cell.style.backgroundColor = "white";
-
+          CoordinatesX.splice(i,1);
+          CoordinatesY.splice(i,1);
         } else {
 
           cell.style.backgroundColor = "skyblue";
-
+          count();
         }
 
       });
@@ -97,6 +108,9 @@
       // ボタンを無効化
       btn.disabled = true;
 
+      //
+      console.log(CoordinatesX);
+      console.log(CoordinatesY);
     });
 
   </script>
