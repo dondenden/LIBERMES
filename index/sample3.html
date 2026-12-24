@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -23,7 +24,6 @@
       background-color: lightblue;
     }
 
-    /* 決定後のマス目 */
     .fixed {
       background-color: skyblue;
       pointer-events: none;
@@ -41,43 +41,49 @@
 
     const grid = document.getElementById("grid");
     const btn = document.getElementById("btn");
+
     let CoordinatesX = [];
     let CoordinatesY = [];
 
-    // 決定されたかどうか
     let isFixed = false;
 
     // マス目を100個作る
     for (let i = 0; i < 100; i++) {
 
       const cell = document.createElement("div");
-
       cell.className = "cell";
 
-      // クリック処理
       cell.addEventListener("click", function () {
 
-        // 決定後は何もしない
         if (isFixed) return;
 
-        function count(i){
-          let row = Math.floor(i/10);
-          let col = i%10;
+        let row = Math.floor(i / 10);
+        let col = i % 10;
+
+        // 選択済みなら解除
+        if (cell.style.backgroundColor === "skyblue") {
+
+          cell.style.backgroundColor = "white";
+
+          // 座標が一致する場所を探す
+          let index = CoordinatesX.findIndex(
+            (_, index) =>
+              CoordinatesX[index] === row && CoordinatesY[index] === col
+          );
+
+          if (index !== -1) {
+            CoordinatesX.splice(index, 1);
+            CoordinatesY.splice(index, 1);
+          }
+
+        } else {
+
+          // 未選択なら追加
+          cell.style.backgroundColor = "skyblue";
 
           CoordinatesX.push(row);
           CoordinatesY.push(col);
-        }
 
-        // 水色なら白、白なら水色
-        if (cell.style.backgroundColor === "skyblue") {
-        
-          cell.style.backgroundColor = "white";
-          CoordinatesX.splice(i,1);
-          CoordinatesY.splice(i,1);
-        } else {
-
-          cell.style.backgroundColor = "skyblue";
-          count();
         }
 
       });
@@ -85,32 +91,26 @@
       grid.appendChild(cell);
     }
 
-    // 決定ボタンの処理
+    // 決定ボタン
     btn.addEventListener("click", function () {
 
-      // 決定状態にする
       isFixed = true;
 
-      // すべてのマス目を取得
       const cells = document.querySelectorAll(".cell");
 
-      // 選択されたマス目を固定
       cells.forEach(function (cell) {
 
         if (cell.style.backgroundColor === "skyblue") {
-
           cell.classList.add("fixed");
-
         }
 
       });
 
-      // ボタンを無効化
       btn.disabled = true;
 
-      //
-      console.log(CoordinatesX);
-      console.log(CoordinatesY);
+      console.log("X座標:", CoordinatesX);
+      console.log("Y座標:", CoordinatesY);
+
     });
 
   </script>
